@@ -1,0 +1,20 @@
+{
+  "dimensions": {
+    "layers": 32, "kv_heads": 8, "head_dim": 128, "hidden": 4096,
+    "prompt": 4096, "context": 8192, "vocab": 32000
+  },
+  "parameters": {
+    "decoder": {"count": 7000000000, "dtype": "int4", "block_size": 64}
+  },
+  "phases": {
+    "prefill": {
+      "kv_cache": {"shape": [2, "layers", "batch", "kv_heads", "prompt", "head_dim"], "dtype": "bf16"},
+      "hidden_buffers": {"shape": ["batch", "prompt", "hidden"], "copies": 4, "dtype": "bf16"},
+      "workspace": {"shape": [268435456], "dtype": "fp16"}
+    },
+    "decode": {
+      "kv_cache": {"shape": [2, "layers", "batch", "kv_heads", "context", "head_dim"], "dtype": "bf16"},
+      "logits": {"shape": ["batch", "vocab"], "dtype": "fp32"}
+    }
+  }
+}

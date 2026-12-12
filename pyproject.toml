@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-memory-estimator"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Plan GPU memory and batch sizes from tensor shapes and execution phases"
+readme = "README.md"
+
+[project.scripts]
+gpu-memory = "gpu_memory.__main__:main"
+
+[tool.setuptools]
+packages = ["gpu_memory"]

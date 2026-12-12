@@ -1,0 +1,20 @@
+{
+  "dimensions": {"context": 144, "targets": 52, "width": 768, "predictor_width": 384},
+  "optimizer": "adamw",
+  "master_weights": true,
+  "parameters": {
+    "context_encoder": {"count": 86000000, "dtype": "bf16", "trainable": true},
+    "target_encoder": {"count": 86000000, "dtype": "bf16"},
+    "predictor": {"count": 12000000, "dtype": "bf16", "trainable": true}
+  },
+  "phases": {
+    "target_forward": {
+      "full_image_buffers": {"shape": ["batch", 196, "width"], "dtype": "bf16", "copies": 6}
+    },
+    "predictor_backward": {
+      "saved_context": {"shape": ["batch", 12, "context", "width"], "copies": 8, "dtype": "bf16"},
+      "saved_predictor": {"shape": ["batch", 6, 196, "predictor_width"], "copies": 8, "dtype": "bf16"},
+      "targets_and_outputs": {"shape": ["batch", "targets", "width"], "copies": 2, "dtype": "bf16"}
+    }
+  }
+}

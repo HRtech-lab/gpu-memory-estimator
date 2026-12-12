@@ -1,0 +1,17 @@
+{
+  "optimizer": "sgd",
+  "parameters": {
+    "linear": {"count": 8256, "dtype": "fp32", "trainable": true}
+  },
+  "phases": {
+    "forward": {
+      "inputs": {"shape": ["batch", 128], "dtype": "fp32"},
+      "outputs": {"shape": ["batch", 64], "dtype": "fp32"}
+    },
+    "backward": {
+      "inputs": {"shape": ["batch", 128], "dtype": "fp32"},
+      "output_gradients": {"shape": ["batch", 64], "dtype": "fp32"},
+      "input_gradients": {"shape": ["batch", 128], "dtype": "fp32"}
+    }
+  }
+}
